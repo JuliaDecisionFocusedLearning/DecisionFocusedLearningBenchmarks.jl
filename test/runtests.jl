@@ -28,4 +28,5 @@ using Random
     end
     include("dynamic_assortment.jl")
     include("replenishment.jl")
+    include("replenishment_multistage.jl")
 end

@@ -26,6 +26,10 @@ using DocStringExtensions: TYPEDEF, TYPEDFIELDS, TYPEDSIGNATURES
 using LinearAlgebra: dot, I
 using Statistics: mean, quantile, std
 using StatsBase: ZScoreTransform, fit, transform
+# multistage coordination only (multistage/): causal transformer and per-stage penalties
+using Flux: MultiHeadAttention, LayerNorm, gelu_tanh
+using Flux.NNlib: make_causal_mask
+using JuMP: add_to_expression!
 """
 $TYPEDEF
 
@@ -279,6 +283,9 @@ include("policies.jl")
 include("maximizer.jl")
 include("anticipative_solver.jl")
 include("features.jl")
+# Multistage coordination (draft, Section 5). Additive: the single-stage framework above is
+# neither modified nor called differently, see the header of multistage/multistage.jl.
+include("multistage/multistage.jl")
 
 """
 $TYPEDSIGNATURES
