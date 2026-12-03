@@ -28,4 +28,6 @@ using StableRNGs: StableRNG
         include("dynamic_vsp_plots.jl")
     end
     include("dynamic_assortment.jl")
+    include("replenishment.jl")
+    include("replenishment_multistage.jl")
 end
